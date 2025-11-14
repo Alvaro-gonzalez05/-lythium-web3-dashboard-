@@ -1,0 +1,57 @@
+/* Optimizaciones CSS para mejor rendimiento */
+
+/* Habilitar aceleración por hardware para animaciones */
+.motion-safe {
+  will-change: auto;
+}
+
+.animate-gpu {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Optimizar renders de componentes con muchas animaciones */
+.energy-orb {
+  contain: layout style paint;
+  will-change: transform, opacity;
+}
+
+.floating-particles {
+  contain: layout style paint;
+  will-change: transform, opacity;
+}
+
+.background-blur {
+  contain: layout;
+  will-change: transform;
+}
+
+/* Reducir re-layouts innecesarios */
+.fixed-size {
+  contain: size layout;
+}
+
+/* Optimizar filtros de blur para mejor rendimiento */
+.optimized-blur {
+  filter: blur(var(--blur-amount, 8px));
+  transform: translateZ(0);
+}
+
+/* Utilidades para lazy loading */
+.lazy-content {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 500px;
+}
+
+/* Mejorar scrolling performance */
+.smooth-scroll {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Optimizar gradientes complejos */
+.optimized-gradient {
+  background: linear-gradient(135deg, var(--gradient-colors));
+  background-attachment: fixed;
+}
